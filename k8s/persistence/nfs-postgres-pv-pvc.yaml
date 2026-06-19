@@ -1,0 +1,29 @@
+# Author: HAMAILI Ahmed-IMAD
+# Shared persistence example using NFS. Replace server and path with your lab values.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: postgres-nfs-pv
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: nfs-manual
+  nfs:
+    server: 192.168.56.10
+    path: /srv/nfs/postgres
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-nfs-pvc
+  namespace: allocation-app
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nfs-manual
+  resources:
+    requests:
+      storage: 5Gi

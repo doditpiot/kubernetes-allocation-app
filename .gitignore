@@ -1,0 +1,25 @@
+# Local environment
+.env
+*.local
+
+# Python / tools
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docker / runtime
+postgres-data/
+nginx-logs/
+
+# Kubernetes generated files
+*.kubeconfig
+*.secret.yaml
+
+# Large local exports
+exports/
